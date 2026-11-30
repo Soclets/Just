@@ -154,9 +154,34 @@ gonna take that much more typing? Is it like the SPARK Platinum case where you w
 "Would that help big teams a lot?", then, asked "So it's a net win for big teams, as long as `meets` can be written
 on either side.", the owner chose: "Y"
 
+## D7. An interface is called a `requirement`, as in Wax
+
+2026-11-30.
+
+**Chosen.** What limits a generic (D6) is a **requirement**, declared with `requirement Name … end`, as Wax's D168
+has it. A type `meets` one (D5). The full word is written only where one is declared; where one is used, its name is
+written, as `<?R: Reader>`.
+
+```
+requirement Reader
+    proc read(r ?Self) text
+end
+```
+
+(The line inside is a sketch: Sol's procedures aren't decided yet.)
+
+**Weighed.**
+- Go's `interface`. Sol's can't be a value's type (D6), so the old word would tell a Go programmer the wrong thing.
+- `requi`, which Wax weighed too (Wax D168). A clipped form, as Wax D157 took back, and the word is only written
+  where one is declared.
+
+**Why this won.** "Meets a requirement" reads as English, and the new word shows it isn't Go's interface.
+
+**Tankun's words.** "Could be `requi`, since yk? It's like... Yeah stuff", "Show me requi", then, asked "So I'd keep
+the full word, **`requirement`**, as Wax has it.", the owner chose: "Full"
+
 ## Open
 
-- **What Sol calls an interface,** now that it only limits generics (D6): Go's word `interface` or Wax's `requirement`.
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
   (slices, maps, and anything holding them), a plain `b = a` is refused, so one of the two must be written. Go's
   built-in `copy(dst, src)` would go.
