@@ -210,6 +210,38 @@ programmer's habit can't quietly give a wrong number, the reason D3 writes `copy
 D66, and Sol takes D65: `len.egc`, `len.ucp` or `len.bytes`, always named, with `text` always valid UTF-8.", the
 owner chose: "Y"
 
+## D9. Methods are called `x:meth`; an item is `items[offset: i]`; a piece is `items:piece(from:, before:)`
+
+2026-11-30.
+
+**Chosen.**
+- **A method is called with `:`,** as `goblin:hit(5)`, as Lua does, so a field (`goblin.hp`), a narrowing
+  (`len.bytes`) and a method each look different on the page, where Wax tells the last two apart only by colour
+  (Wax D164, Unio D197).
+- **An item is reached with `[offset: i]`,** counting from 0 as Go does: `items[offset: 0]` is the first. The label
+  is required; a bare `items[0]` is refused, and there's no `pos:`, so there's one way to write it.
+- **A piece of a list is `items:piece(from: 1, before: 3)`,** items 1 and 2, with the end left out, Go's own style:
+  `before` take `from` is the number of items. There's no `to:`. Under D3 a piece is a new list, not a window onto the
+  old one, and a method call shows the work.
+- **Go's `a[1:3]` is gone,** since `lo:hi` would read as calling method `hi` on `lo`.
+
+The rule behind the labels: wherever a number's meaning depends on the reader's habits, it carries a label. Readers
+from Lua or Wax count from 1, and readers of calls shaped like `sub(1, 3)` split on whether 3 is included.
+
+**Weighed.**
+- `items[i]` with no label, counting from 0, as every Go programmer reads it. Readers from other languages don't.
+- `items:piece(1, 3)` with no labels: a new form, with no Go habit behind it, and other languages split on the end.
+- Both `to:` and `before:`, as Wax's `range` has (Wax D99): two ways to say one piece, where Sol takes Go's one.
+
+**Why this won.** Each kind of access looks like itself, and no number in brackets can be read two ways.
+
+**Tankun's words.** "Btw, Sol methods would probably be used via `x:meth`", "What does 1:3 mean in Go?", "So, we just
+have none of those, and slap on `items[offset/pos: num]`?", "Or just no idx label? And assume offset?", "Do we remove
+from to?", "But wait, you just said the opposite to idx, because of the opposite reason?", "Should have said that in
+the first place", "Or just require labels everywhere? Not literally everywhere, but yk", "So, if we go one style like
+Go. Should we remove to too?", then, asked "So I'd **drop `to:`, keep `from:` and `before:`**, with `[offset:]` and
+`x:meth` as before.", the owner chose: "Y"
+
 ## Open
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
