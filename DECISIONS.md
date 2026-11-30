@@ -116,8 +116,47 @@ Whether Sol keeps the word "interface" or takes Wax's "requirement" (Wax D168) i
 brackets thereM", "Or wait, is it supposed to use `{}`?", then, asked "So `meets Scored, Named`, with no brackets, is
 what Go itself would do.", the owner chose: "Ah yes"
 
+(Changed by D6: `meets` can also be written where the interface is declared.)
+
+## D6. Wax's way for interfaces: generics and `one_of`, no interface values, `case rest` for a catch-all
+
+2026-11-30.
+
+**Chosen.**
+- **An interface only limits a generic,** as Wax's requirements do (Wax D166 to D168). It's never a value's type, so
+  Sol has no interface values and none of Go's casts that can fail while running, as `x.(Goblin)`. A generic is still
+  open: any type that meets the interface can be passed, as `proc read_all<?R: Reader>[source: ?R]`.
+- **A value that can be one of several kinds is a `one_of`,** read with `match`, as in Wax (Wax D35, D37).
+- **A `match` covers every case, or says it doesn't with `case rest`,** a catch-all written where a reader sees it,
+  unlike Wax, which has none (Wax D37). A `match` without `case rest` keeps Wax's promise: a case added later shows
+  every place that has to handle it.
+- **`meets` can be written on either side** (changing D5): on the type, or where the interface is declared, as "the
+  `File` type meets this `Reader`", so the team that owns an interface can fit another team's type to it without
+  changing that type's code, as Go's silent interfaces allow and Rust's rules do.
+- **Go's library is rewritten** from interface values to generics.
+
+The one thing Sol can't say: a list mixing kinds nobody listed in advance, as types loaded while a program runs.
+
+**Weighed.**
+- Go's interface values, which the design session recommended, with their crash points taken out. Open sets of mixed
+  kinds and Go's library as it is, for slower calls and checks made while running.
+- Wax's way as it is, with no catch-all. A `match` over many kinds that cares about two would list them all.
+- `meets` on the type only (D5). At a big team's scale, every new interface would mean asking another team to change
+  its code.
+
+**Why this won.** Every call is known when compiling, a value is never a wrong guess, and adding a kind shows every
+place to update; `case rest` and `meets` on either side keep the typing and the teams' independence close to Go's.
+
+**Tankun's words.** "Then ask?", "Uh, yk we're gonna change Go's err handling too, right?", "So, how does Wax do
+interface shit?", "What's better? Like, pros and cons", "Then fuck Go's way? I mean, like... Hm, is not allowing auto
+gonna take that much more typing? Is it like the SPARK Platinum case where you would have to every possibility. Yk?",
+"Isn't Go a fucking big team lang? Holy shit, how is it so loose?", "So, what if we do Wax but allow a catch all?",
+"Would that help big teams a lot?", then, asked "So it's a net win for big teams, as long as `meets` can be written
+on either side.", the owner chose: "Y"
+
 ## Open
 
+- **What Sol calls an interface,** now that it only limits generics (D6): Go's word `interface` or Wax's `requirement`.
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
   (slices, maps, and anything holding them), a plain `b = a` is refused, so one of the two must be written. Go's
   built-in `copy(dst, src)` would go.
