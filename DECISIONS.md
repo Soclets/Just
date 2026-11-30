@@ -180,6 +180,36 @@ end
 **Tankun's words.** "Could be `requi`, since yk? It's like... Yeah stuff", "Show me requi", then, asked "So I'd keep
 the full word, **`requirement`**, as Wax has it.", the owner chose: "Full"
 
+## D8. `text` is always valid UTF-8, and its length always names its unit
+
+2026-11-30.
+
+**Chosen.**
+- **Go's `string` is called `text`,** as in Tankun's sketch and Wax.
+- **A `text` is always valid UTF-8.** Making one from raw bytes checks them and can fail; raw bytes are a
+  `list[byte]`. A Go string can hold any bytes.
+- **Its length always names its unit,** as Wax's D65 had it, and a bare `len` on text is refused, with the three as
+  the fix. Go's built-in `len` takes them as narrowings:
+  - `len.egc(t)`, extended grapheme clusters, what a person sees as one character: 👍🏽 is 1;
+  - `len.ucp(t)`, Unicode code points: 👍🏽 is 2;
+  - `len.bytes(t)`, its UTF-8 bytes: 👍🏽 is 8.
+- Lists and other collections keep a bare `len`, since an item is never ambiguous.
+
+How a text is reached by position and walked through is still open.
+
+**Weighed.**
+- Graphemes by default, as Wax's D66 changed D65 to, so Wax counts what people see. A Go programmer's `len` means
+  bytes, so a bare `len` meaning graphemes would compile and quietly give other numbers; systems code wants bytes as
+  often as characters; and counting graphemes means walking the text.
+- Bytes by default, as Go has it. `len("café")` is 5, which is rarely what a person means.
+
+**Why this won.** No single count is right most of the time in a systems language, so the unit is written, and a Go
+programmer's habit can't quietly give a wrong number, the reason D3 writes `copy`.
+
+**Tankun's words.** "Show me Go type names, and suggest", "Y", "Doesn't Wax assume egc?", then, asked "So Wax keeps
+D66, and Sol takes D65: `len.egc`, `len.ucp` or `len.bytes`, always named, with `text` always valid UTF-8.", the
+owner chose: "Y"
+
 ## Open
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
@@ -187,4 +217,8 @@ the full word, **`requirement`**, as Wax has it.", the owner chose: "Full"
   built-in `copy(dst, src)` would go.
 - **Which door `unsafe` goes behind** (D4).
 - **The manifest,** which replaces `package` and `import` (Tankun's sketch).
+- **The rest of Go's type names:** the design session's suggestions were `codepoint` for `rune`, `list[int]`,
+  `array[int, 4]`, `dict[text, int]` and `channel[int]`, `uintptr` and most pointers behind `unsafe`'s door, `complex`
+  in the library, and `error` and `any` gone.
+- **How a text is reached by position and walked through** (D8).
 - **The rest of the sketch:** `record … end`, fields as `name text`, `proc.main()`, and blocks closing with `end`.
