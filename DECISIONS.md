@@ -359,6 +359,26 @@ name a value has, its type's, stays free.
 **Tankun's words.** "Isn't it `[]Int`? And not `List[Int]`?", then, asked "So, types capitalised, `Enemy`, `Text`,
 `Int`, so that a value can share its type's name, like `enemy` and `Enemy`.", the owner chose: "Y"
 
+## D15. The type rule: a type written right after something is that thing's type
+
+2026-11-30.
+
+**Chosen.** Wherever Just writes a type, it comes right after what it's the type of, and what that is comes from where
+it stands, as Go's declarations are written, a name and then its type. This is the rule; each form that uses it, as
+how procedures, lists and maps are written, is decided on its own and follows it.
+
+**Weighed.**
+- Go's prefix forms, as `[]int` and `map[string]int`, where the type is written after the brackets that hold it.
+
+**Why this won.** One rule says where a type goes everywhere, so a form never needs its own order to be learned.
+
+**Tankun's words.** "Now, here's the thing. How the fuck does Go even come up with generic order? `map[string]int`,
+`[]int`, `[3]int`", "Ah, if those aren't generics, I think Go is having a double meaning? Since `[]` means generic?",
+"Wait, so what does `[]` mean in Just?", "Okay, wait. Let's do it like this, first let's do a type rule. Any type
+after something means that thing uses that type, ctx-dependant (let's be honest, Go uses a lot of context too)?",
+"No, we aren't deciding that yet. What we are deciding is the type rule", then, asked "Log that?", the owner chose:
+"Y"
+
 ## Open
 
 - **The word for public** (D12).
