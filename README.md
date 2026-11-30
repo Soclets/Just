@@ -1,5 +1,7 @@
 # Just
 
+**Abandoned (2026-11-30).** Nothing more is designed or built here; the repository stays for its record.
+
 A programming language by Tankun Sriket: a full fork of Go, made into its own language. Being designed; nothing is
 built yet. The design is in `DECISIONS.md`. It was called Sol until D11.
 
