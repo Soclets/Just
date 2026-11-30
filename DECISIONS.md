@@ -327,9 +327,40 @@ letter, with `_` never at the start or end, nor two in a row. How types are writ
 
 **Tankun's words.** On the convention, asked "Go with `max_hp` for names?", the owner chose: "Y"
 
+## D14. Types are capitalised, built-ins included, so a capital always means a type
+
+2026-11-30.
+
+**Chosen.** Every type's name starts with a capital, as in Wax (Wax D24): `Enemy`, `Text`, `Int`, and the built-ins
+too, in place of Go's `int` and `string` and D8's `text`. A capital always means a type, and a value can be named
+after its type:
+
+```
+record Enemy
+    name Text
+    hp Int
+end
+
+enemy := Enemy{...}
+```
+
+A type of more than one word is written as capitalised words run together, as `HitPoints`, with no `_`, as Wax's are.
+How a list, an array and a map are written, as Go's `[]Int` or another form, is still open.
+
+**Weighed.**
+- Lowercase types, as in Tankun's sketch and Go's built-ins. A value couldn't be named after its type: `enemy` the
+  type and `enemy` the value would be one spelling.
+
+**Why this won.** D12 freed capitals from meaning "public", so they can mean "type" everywhere, and the most common
+name a value has, its type's, stays free.
+
+**Tankun's words.** "Isn't it `[]Int`? And not `List[Int]`?", then, asked "So, types capitalised, `Enemy`, `Text`,
+`Int`, so that a value can share its type's name, like `enemy` and `Enemy`.", the owner chose: "Y"
+
 ## Open
 
-- **How types are written,** and **the word for public** (D12, D13).
+- **The word for public** (D12).
+- **How a list, an array and a map are written** (D14).
 - **The package manager's name,** which is the command people type (D11).
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
