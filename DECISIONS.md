@@ -210,6 +210,8 @@ programmer's habit can't quietly give a wrong number, the reason D3 writes `copy
 D66, and Sol takes D65: `len.egc`, `len.ucp` or `len.bytes`, always named, with `text` always valid UTF-8.", the
 owner chose: "Y"
 
+(Changed by D14: the type is written `Text`.)
+
 ## D9. Methods are called `x:meth`; an item is `items[offset: i]`; a piece is `items:piece(from:, before:)`
 
 2026-11-30.
