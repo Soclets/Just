@@ -443,8 +443,41 @@ and required spacing removes the reason Go gave against it.
 **Tankun's words.** On generics, asked "Go with `<>` for generics, with required spacing telling it apart from `<` and `>`?", the
 owner chose: "Y. Btw, Just infer is probably gonna be `x _ = 10`"
 
+## D18. `x _ = 10` makes a name; `_` means only "the one assumed"; `unused` throws a value away
+
+2026-11-30.
+
+**Chosen.**
+- **A name is made with its type after it, or `_` for the type assumed from the value** (D15), as Wax's D209 has it,
+  replacing Go's `:=`. Plain `x = …` only changes a name:
+
+```
+x _ = 10          // makes x, type assumed: int
+y int = 10        // makes y, type written
+xs [] _ = [1, 2]  // part of the type assumed
+x = 11            // changes x
+```
+
+- **`_` means only "the one assumed from where it stands",** as in Wax (Wax D179). Go's `_` as a name that throws a
+  value away goes.
+- **`unused` marks a value thrown away on purpose,** as in Wax (Wax D3): `unused saved _ = save()`.
+
+How loops are written, and so how one leaves out what it doesn't need, is still open.
+
+**Weighed.**
+- Go's `:=`. Making a name would look different with and without a type.
+- Keeping Go's throw-away `_` beside the assumed one, told apart by position. `_` would then be two ideas, where in
+  Wax it's one.
+
+**Why this won.** Making a name always looks the same, and `_` keeps the one meaning Wax gave it.
+
+**Tankun's words.** "Y. Btw, Just infer is probably gonna be `x _ = 10`" (quoted in D17), "Theirs don't have a name
+first, right?", "Woah, if we keep Go's, our `_` wouldn't be consistent. It means just like Wax", "Tbh, we don't know
+our loops yet", then, asked "Just these three, with loops decided later:", the owner chose: "Y"
+
 ## Open
 
+- **Loops** (D18).
 - **The required formatting itself** (D17).
 - **The word for public** (D12).
 - **How a map is written** (D16 settles lists and arrays).
