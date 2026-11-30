@@ -424,8 +424,28 @@ Now, here's the thing, that's consistent (we), but ctx-dependant.", then, asked 
 `xs.piece(1, 3)` leaving the end out?", the owner chose: "Y. Now, here's the thing, if we attach `[]` to list, we
 can't bullshit around it with generics. So... `<>`? We'll be requring correct fmt either way"
 
+## D17. Generics are written with `<>`, and Just requires its spacing
+
+2026-11-30.
+
+**Chosen.** A generic's types go in `<>`, as `proc first<T>(xs [] T) T` and `Box<int>`, leaving `[]` to lists alone
+(D16). Just requires its formatting, as Wax does (Wax D63): one space around operators, so `w < x` is a comparison and
+`w<x, y>(z)`, with no spaces, is a generic. What exactly the required formatting is, is still open.
+
+**Weighed.**
+- `[]`, as Go writes generics. `[]` would mean a list and a generic's types both.
+- `<>` without required spacing. `a, b = w < x, y > (z)` could be two comparisons or a generic call, which is why Go
+  chose `[]`.
+
+**Why this won.** `[]` keeps one meaning, `<>` is what most programmers know from Rust, Java, C#, TypeScript and Wax,
+and required spacing removes the reason Go gave against it.
+
+**Tankun's words.** On generics, asked "Go with `<>` for generics, with required spacing telling it apart from `<` and `>`?", the
+owner chose: "Y. Btw, Just infer is probably gonna be `x _ = 10`"
+
 ## Open
 
+- **The required formatting itself** (D17).
 - **The word for public** (D12).
 - **How a map is written** (D16 settles lists and arrays).
 - **Whether types are capitalised** (D14, being looked at again).
