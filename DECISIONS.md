@@ -310,9 +310,26 @@ compatibility to keep.
 **Tankun's words.** "Should we have our own naming convention or follow theirs?", then, asked "Own convention, with
 public written as a word?", and, after a flood alert in between, the owner chose: "Y"
 
+## D13. Names are lowercase words joined by `_`, as Wax's D24 has them
+
+2026-11-30.
+
+**Chosen.** A name is lowercase words joined by `_`: `max_hp`, `new_goblin`, `load_level`, where Go writes `maxHP`,
+`NewGoblin` and `loadLevel`. The rest of Wax's D24 comes with it: letters `a` to `z` and digits, starting with a
+letter, with `_` never at the start or end, nor two in a row. How types are written is still open.
+
+**Weighed.**
+- Go's `MixedCaps`. Its capitals carried whether a name is public, which D12 moved to a word, so they'd have no job
+  left.
+
+**Why this won.** `_` separates words without relying on case, Wax reads the same, and Tankun's sketch already writes
+`name` and `hp` so.
+
+**Tankun's words.** On the convention, asked "Go with `max_hp` for names?", the owner chose: "Y"
+
 ## Open
 
-- **Just's naming convention, and the word for public** (D12).
+- **How types are written,** and **the word for public** (D12, D13).
 - **The package manager's name,** which is the command people type (D11).
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
