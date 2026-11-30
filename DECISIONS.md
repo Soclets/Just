@@ -242,6 +242,35 @@ the first place", "Or just require labels everywhere? Not literally everywhere, 
 Go. Should we remove to too?", then, asked "So I'd **drop `to:`, keep `from:` and `before:`**, with `[offset:]` and
 `x:meth` as before.", the owner chose: "Y"
 
+(Changed by D10: methods are called with `.`, as `goblin.hit(5)`, and a piece is `items.piece(from:, before:)`.)
+
+## D10. Methods are called with `.` after all
+
+2026-11-30.
+
+**Chosen.** A method is called with `.`, as `goblin.hit(5)`, as Go and Wax do (Wax D164), replacing D9's
+`goblin:hit(5)`. Its `()` tell it from a field, as `goblin.hp`; a narrowing, as `len.bytes(name)`, is told apart by
+what comes before the `.`, a procedure rather than a value, as in Wax. A piece of a list is `items.piece(from: 1,
+before: 3)`. The rest of D9 stands.
+
+D9 dropped Go's `items[1:3]` partly because `lo:hi` would read as a method call, which no longer applies. The piece
+stays a method for D9's other reasons: under D3 it's a new list, so a call shows the work, and its numbers carry
+labels.
+
+**Weighed.**
+- `goblin:hit(5)` (D9). It looks like a label, as `by: 3`.
+- `goblin|hit(5)`. Go's `|` is bitwise or, so `a | b` and `goblin|hit()` would differ only by spaces, and Wax's
+  slides use `|>`.
+- `goblin->hit(5)` and `goblin=>hit(5)`. Both read as turning one thing into another, `=>` even more so.
+- `goblin#hit(5)`, as Ruby's and JavaScript's docs name methods, recommended by the design session. Unneeded, since
+  the `()` already show a call.
+
+**Why this won.** The `()` already say it's a call, so a new symbol bought little.
+
+**Tankun's words.** "Actually, I think `goblin:hit()` to `goblin|hit()` or something. Since it also clashes with
+labels a bit", "It looks like transformation, what about fat arrow?", "Or just fuck it? Since it already has `()`
+And go back to dot", then, asked "So, methods back to `.`, with D9 otherwise as it is.", the owner chose: "Y"
+
 ## Open
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
