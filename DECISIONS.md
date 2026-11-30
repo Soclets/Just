@@ -86,6 +86,36 @@ Also, I heard this memory model forces atomic?", "Well, I think Sol obvious need
 races?", "Wait, how does it even promise no data races?", then, asked "With all five closed, two goroutines touching
 the same memory at once can't be written, so the compiler refuses it.", the owner chose: "Y"
 
+## D5. A type meets an interface only by saying so: `meets Scored, Named`
+
+2026-11-30.
+
+**Chosen.** A type lists the interfaces it meets on a `meets` line at its top, as Wax's D167 has it, and the compiler
+checks there and then that it has every method each one asks for. A type that doesn't say so doesn't meet one, even
+with the right methods. Following Go's brackets, the list has none, as Go writes `var hp, mp int`:
+
+```
+record player
+    meets Scored, Named
+    name text
+    kills int
+end
+```
+
+Whether Sol keeps the word "interface" or takes Wax's "requirement" (Wax D168) is open.
+
+**Weighed.**
+- Go's silent matching, where any type with the right methods counts. A type doesn't show what it meets, and a typo in
+  a method's name quietly stops it counting.
+- `meets [Scored, Named]`, as Wax writes it. Go's brackets never hold a plain list of names.
+- `{ }` around the list. In Go, `{ }` holds a block or a value's contents.
+
+**Why this won.** Reading a type shows what it meets, and a missing or misspelt method is caught at the type.
+
+**Tankun's words.** "Yeah, we'll have to change some", "We use Go's brackets rule, so that's illegal. Leave out the
+brackets thereM", "Or wait, is it supposed to use `{}`?", then, asked "So `meets Scored, Named`, with no brackets, is
+what Go itself would do.", the owner chose: "Ah yes"
+
 ## Open
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
