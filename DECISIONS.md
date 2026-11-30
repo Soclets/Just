@@ -221,7 +221,7 @@ owner chose: "Y"
 - **An item is reached with `[offset: i]`,** counting from 0 as Go does: `items[offset: 0]` is the first. The label
   is required; a bare `items[0]` is refused, and there's no `pos:`, so there's one way to write it.
 - **A piece of a list is `items:piece(from: 1, before: 3)`,** items 1 and 2, with the end left out, Go's own style:
-  `before` take `from` is the number of items. There's no `to:`. Under D3 a piece is a new list, not a window onto the
+  `before` minus `from` is the number of items. There's no `to:`. Under D3 a piece is a new list, not a window onto the
   old one, and a method call shows the work.
 - **Go's `a[1:3]` is gone,** since `lo:hi` would read as calling method `hi` on `lo`.
 
