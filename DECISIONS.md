@@ -49,11 +49,48 @@ written.
 **Tankun's words.** "Also, Sol would use a Wax-style memory model paired with memory words when should, like `share`
 or `copy`", "Just really about making it visible, since we're a forked Go, so it may not be expected"
 
+## D4. Goroutines stay, and Sol has no data races
+
+2026-11-30.
+
+**Chosen.** Sol keeps Go's goroutines and channels, and with D3's memory model promises no data races: no two
+goroutines can reach the same changeable memory except through a lock, and code that would is refused when compiling.
+- **A value that goes to another goroutine,** sent on a channel, passed to `go f(x)`, or used inside a `go func()`,
+  is handed over when the sender never reads it again (as Wax D186 lets a name go after its last read), and copied
+  otherwise. Either way each goroutine has its own, so ordinary values keep plain, fast counts.
+- **A `share` value is the only thing two goroutines can hold at once.** Its counts are atomic, and its insides can be
+  read or changed only while holding its lock, as in a `lock total … end` block; anywhere else is refused.
+- **A global that can change must be `share`;** a plain global is a constant.
+- **Go's `unsafe` stays behind a clearly marked door,** found by a search. Which door is still open.
+
+```
+results = build_report()
+ch <- results          // handed over: results isn't read again
+log <- copy stats      // stats is read again below, so it's copied
+show(stats)
+```
+
+Race conditions, where a result depends on which goroutine gets somewhere first, are still possible, as in every
+mainstream language.
+
+**Weighed.**
+- Atomic counts on every value, as Swift has them. Every copy pays, shared across goroutines or not.
+- A type that says whether a value can cross goroutines, as Rust's `Rc` and `Arc`. More to write, for what handing
+  over or copying already gives.
+
+**Why this won.** Only what's written `share` pays for atomics and locks, and a data race can't be written, where Go
+catches them only with a detector while testing.
+
+**Tankun's words.** "Soclets/Sol, Y.
+Also, I heard this memory model forces atomic?", "Well, I think Sol obvious needs gorounyines", "Will we have
+races?", "Wait, how does it even promise no data races?", then, asked "With all five closed, two goroutines touching
+the same memory at once can't be written, so the compiler refuses it.", the owner chose: "Y"
+
 ## Open
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
   (slices, maps, and anything holding them), a plain `b = a` is refused, so one of the two must be written. Go's
   built-in `copy(dst, src)` would go.
-- **Whether the memory model needs atomic counts across goroutines,** and what Sol does about it.
+- **Which door `unsafe` goes behind** (D4).
 - **The manifest,** which replaces `package` and `import` (Tankun's sketch).
 - **The rest of the sketch:** `record … end`, fields as `name text`, `proc.main()`, and blocks closing with `end`.
