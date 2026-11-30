@@ -1,4 +1,4 @@
-# Sol's decisions
+# Just's decisions
 
 Each decision as Tankun made it, newest last, with his words. Sol is a fork of Go: what isn't decided here is Go's.
 
@@ -271,7 +271,29 @@ labels.
 labels a bit", "It looks like transformation, what about fat arrow?", "Or just fuck it? Since it already has `()`
 And go back to dot", then, asked "So, methods back to `.`, with D9 otherwise as it is.", the owner chose: "Y"
 
+## D11. Sol is renamed Just, and its package manager is the command people type
+
+2026-11-30.
+
+**Chosen.** The language is called **Just**, as in "just ship", in place of Sol. Its package manager, still to be
+named, is the command people type, as Rust's `cargo build` is, so the language's own name never needs to be a command.
+Decisions before this one keep the name Sol, as written at the time.
+
+**Weighed.**
+- Keeping Sol. Solidity's files end in `.sol`, and a well-known Lua library is called sol2.
+- Just with `just` as its command. `just` is already a popular command runner (casey/just), installed on many
+  developers' machines, and only one program can answer to a command's name.
+
+**Why this won.** The name says what the language is for, and naming the command after the package manager keeps it
+clear of the `just` that's already installed.
+
+**Tankun's words.** "Should we raname Sol to Just? It's like just ship, yk?", "What is Just CLI used for?", "That's
+all? Really? That shit is... Yeah, it's very small", "Well, we'll have to name our PM", then, asked "Rename to Just?",
+the owner chose: "Y"
+
 ## Open
+
+- **The package manager's name,** which is the command people type (D11).
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
   (slices, maps, and anything holding them), a plain `b = a` is refused, so one of the two must be written. Go's
