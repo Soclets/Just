@@ -291,8 +291,28 @@ clear of the `just` that's already installed.
 all? Really? That shit is... Yeah, it's very small", "Well, we'll have to name our PM", then, asked "Rename to Just?",
 the owner chose: "Y"
 
+## D12. Just has its own naming convention, and "public" is a word, not a capital letter
+
+2026-11-30.
+
+**Chosen.** Just doesn't follow Go's naming convention. In Go, a capital first letter makes a name public, usable
+from other packages, as `Enemy` and `HP`, so Go's names are `MixedCaps`. In Just, whether a name is public is said
+with a word, and its spelling only spells it. Which word, and Just's convention itself, are still open; the design
+session's recommendation for the convention is Wax's D24, lowercase words joined by `_`, as `max_hp`.
+
+**Weighed.**
+- Go's convention as it is. Being public would rest on one letter's case, with nothing written to say so.
+
+**Why this won.** Being public is said where it's read, as Just writes `copy` (D3), units (D8) and labels (D9). No Go
+package compiles under Just unchanged anyway (D3, D6), and the standard library is rewritten for D6, so there's no
+compatibility to keep.
+
+**Tankun's words.** "Should we have our own naming convention or follow theirs?", then, asked "Own convention, with
+public written as a word?", and, after a flood alert in between, the owner chose: "Y"
+
 ## Open
 
+- **Just's naming convention, and the word for public** (D12).
 - **The package manager's name,** which is the command people type (D11).
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
