@@ -212,6 +212,8 @@ owner chose: "Y"
 
 (Changed by D14: the type is written `Text`.)
 
+(Changed by D19: a length is the fact `xs.len`, and text's are `name.len.egc`, `name.len.ucp` and `name.len.bytes`.)
+
 ## D9. Methods are called `x:meth`; an item is `items[offset: i]`; a piece is `items:piece(from:, before:)`
 
 2026-11-30.
@@ -476,6 +478,35 @@ How loops are written, and so how one leaves out what it doesn't need, is still 
 **Tankun's words.** "Y. Btw, Just infer is probably gonna be `x _ = 10`" (quoted in D17), "Theirs don't have a name
 first, right?", "Woah, if we keep Go's, our `_` wouldn't be consistent. It means just like Wax", "Tbh, we don't know
 our loops yet", then, asked "Just these three, with loops decided later:", the owner chose: "Y"
+
+## D19. Facts, as Wax has them: `xs.len` is a list's length
+
+2026-11-30.
+
+**Chosen.** Just takes Wax's facts (Unio D79, Wax D28): something a value already knows about itself, read without
+running anything, written after a `.` with no `()`. So after a `.` there are three kinds of thing:
+- **a field,** stored in the value: `goblin.hp`;
+- **a fact,** known about the value and read-only: `xs.len`;
+- **a method,** which does something, with `()`: `goblin.hit(5)` (D10).
+
+A length is the fact `.len`, replacing Go's built-in `len(xs)`, and text names its unit on it, changing D8:
+
+```
+count _ = xs.len
+chars _ = name.len.egc
+size _ = name.len.bytes
+```
+
+**Weighed.**
+- Go's `len(xs)`, a built-in function. It reads right to left, and D8's `len.egc(name)` with it.
+- `xs.len()`, a method, keeping Just to fields and methods. A length isn't work a list does, and the `()` would say
+  it is.
+
+**Why this won.** It reads left to right, a length looks like what it is, something known rather than done, and Just
+reads as Wax does.
+
+**Tankun's words.** "Let me see lists in Just", "xs.len?", "Is `len` a method?", then, asked "Go with `xs.len` as a
+fact?", the owner chose: "ctx dependant pro max, yes"
 
 ## Open
 
