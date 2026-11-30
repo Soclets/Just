@@ -246,6 +246,8 @@ Go. Should we remove to too?", then, asked "So I'd **drop `to:`, keep `from:` an
 
 (Changed by D10: methods are called with `.`, as `goblin.hit(5)`, and a piece is `items.piece(from:, before:)`.)
 
+(Changed by D16: there are no labels; an item is `xs[0]` and a piece `xs.piece(1, 3)`.)
+
 ## D10. Methods are called with `.` after all
 
 2026-11-30.
@@ -272,6 +274,8 @@ labels.
 **Tankun's words.** "Actually, I think `goblin:hit()` to `goblin|hit()` or something. Since it also clashes with
 labels a bit", "It looks like transformation, what about fat arrow?", "Or just fuck it? Since it already has `()`
 And go back to dot", then, asked "So, methods back to `.`, with D9 otherwise as it is.", the owner chose: "Y"
+
+(Changed by D16: a piece is `xs.piece(1, 3)`, with no labels.)
 
 ## D11. Sol is renamed Just, and its package manager is the command people type
 
@@ -379,10 +383,52 @@ after something means that thing uses that type, ctx-dependant (let's be honest,
 "No, we aren't deciding that yet. What we are deciding is the type rule", then, asked "Log that?", the owner chose:
 "Y"
 
+## D16. Just has no labels: everything is read by position and where it stands
+
+2026-11-30.
+
+**Chosen.** Just has no labels anywhere, as Go has none: calls pass their arguments by position, as `move(goblin,
+3)`, and what a value is comes from where it stands. Lists are written as in Tankun's sketch:
+
+```
+xs [] int = [1, 2, 3]
+ys [4] int = [1, 2, 3, 4]
+first := xs[0]
+part := xs.piece(1, 3)
+```
+
+- **`[] T` is a list of `T`, and `[n] T` an array of `n`,** with the space after the brackets; `[1, 2, 3]` is a
+  list's contents; and `xs[0]` reaches into one, with no space. `[]` always concerns lists, and where it stands says
+  which job, following D15.
+- **An item is `xs[0]`,** counting from 0, replacing D9's `xs[offset: 0]`.
+- **A piece is `xs.piece(1, 3)`,** with the end left out, exactly Go's `xs[1:3]`, replacing D9's
+  `xs.piece(from: 1, before: 3)`.
+- **D9's label rule goes.**
+
+Whether a type's name is capitalised (D14) is being looked at again; the examples follow Tankun's sketch.
+
+**Weighed.**
+- D9's labels, wherever a number's meaning depends on the reader's habits. A reader from Lua or Wax can read `xs[0]`
+  or `piece(1, 3)` the wrong way without them.
+
+**Why this won.** There's nothing to learn and nothing to puzzle over, and a Go programmer reads every line as Go.
+
+**Tankun's words.** A screenshot of the design session's question on lists, saying there has to be a more efficient
+way, then "I don't think we need `Text`, yk? Capital types", "No, like `text`", "`name text` instead of `name Text`", "Fuck that
+first. Let me go into list shit. 
+`[] int` means a list of int
+`xs [] int = [1, 2, 3]`
+`xs [4] int = [1, 2, 3, 4]`
+`xs[0]`
+Now, here's the thing, that's consistent (we), but ctx-dependant.", then, asked "Go with no labels, with `xs[0]` and
+`xs.piece(1, 3)` leaving the end out?", the owner chose: "Y. Now, here's the thing, if we attach `[]` to list, we
+can't bullshit around it with generics. So... `<>`? We'll be requring correct fmt either way"
+
 ## Open
 
 - **The word for public** (D12).
-- **How a list, an array and a map are written** (D14).
+- **How a map is written** (D16 settles lists and arrays).
+- **Whether types are capitalised** (D14, being looked at again).
 - **The package manager's name,** which is the command people type (D11).
 
 - **Where `share` or `copy` must be written.** The design session's recommendation: for the values Go would share
