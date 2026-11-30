@@ -424,6 +424,8 @@ Now, here's the thing, that's consistent (we), but ctx-dependant.", then, asked 
 `xs.piece(1, 3)` leaving the end out?", the owner chose: "Y. Now, here's the thing, if we attach `[]` to list, we
 can't bullshit around it with generics. So... `<>`? We'll be requring correct fmt either way"
 
+(Changed by D18: a name is made as `first _ = xs[0]`, not with `:=`.)
+
 ## D17. Generics are written with `<>`, and Just requires its spacing
 
 2026-11-30.
