@@ -1,4 +1,4 @@
-# Just
+# Just or Sol
 
 **Abandoned (2026-11-30).** Nothing more is designed or built here; the repository stays for its record.
 
